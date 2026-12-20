@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="color-scheme" content="light dark">
+<title>frame</title>
+<style>
+@font-face{font-family:BVP;font-weight:400;font-display:swap;src:url(r.woff2) format('woff2')}
+@font-face{font-family:BVP;font-weight:700;font-display:swap;src:url(b.woff2) format('woff2')}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+body{font:400 13px/1.4 BVP,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+.g{--bg:#1A3057;--bg2:#071628;--bd:transparent;--fg:#FFFFFF;--hd:#FFFFFF;--sub:#D5DEEC;--rail:rgba(255,255,255,.22);--fill:rgba(255,255,255,.72);--on:#D4AF37;--onfg:#0A2540;--ring:transparent;--btn:#FFFFFF;--btnfg:#1A3057;--hv:rgba(255,255,255,.07);--mk:#D4AF37;--mko:.12}
+.g.t-ink{--bg:#0A2540}
+.g.t-deep{--bg:#071628;--mko:.4}
+.g.t-ivory,.g.t-cloud{--fg:#0A2540;--hd:#1A3057;--sub:#4A5B70;--rail:rgba(26,48,87,.16);--fill:#1A3057;--on:#1A3057;--onfg:#FFFFFF;--ring:#D4AF37;--btn:#1A3057;--btnfg:#FFFFFF;--hv:rgba(26,48,87,.05);--mk:#1A3057;--mko:.1}
+.g.t-ivory{--bg:#FBF8F1;--bg2:#FBF8F1;--bd:#EFE6CF}
+.g.t-cloud{--bg:#F3F7FA;--bg2:#F3F7FA;--bd:#DDE6EF}
+@media (prefers-color-scheme:dark){.g.t-ivory,.g.t-cloud{--bg:#0A2540;--bg2:#071628;--bd:rgba(255,255,255,.08);--fg:#FFFFFF;--hd:#FFFFFF;--sub:#D5DEEC;--rail:rgba(255,255,255,.22);--fill:rgba(255,255,255,.72);--on:#D4AF37;--onfg:#0A2540;--ring:transparent;--btn:#FFFFFF;--btnfg:#1A3057;--hv:rgba(255,255,255,.07);--mk:#FFFFFF;--mko:.08}}
+::selection{background:var(--on);color:var(--onfg)}
+.g{position:relative;width:100vw;height:100vh;display:flex;flex-direction:column;padding:clamp(16px,5vw,24px);border-radius:14px;border:1px solid var(--bd);background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--fg);overflow:hidden;isolation:isolate}
+.mk{position:absolute;top:0;right:0;width:min(40%,220px);height:min(40%,180px);z-index:-1;pointer-events:none;color:var(--mk);opacity:var(--mko);-webkit-mask-image:radial-gradient(farthest-corner at 100% 0,#000 30%,transparent 78%);mask-image:radial-gradient(farthest-corner at 100% 0,#000 30%,transparent 78%)}
+.mk svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
+.mk .gr{position:absolute;inset:0;opacity:.7;background-image:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px);background-size:22px 22px}
+.t-deep .mk svg{fill:currentColor;stroke:none}
+@media (max-width:339px),(max-height:259px),(min-aspect-ratio:5/2){.mk{display:none}}
+.hd{flex:none;position:relative}
+.hd h1{margin:0;font-size:clamp(16px,4.8vw,20px);line-height:1.25;font-weight:700;color:var(--hd);text-wrap:balance}
+.hd p{margin:4px 0 0;font-size:12px;line-height:1.4;color:var(--sub)}
+.st{position:relative;flex:1 1 auto;min-height:0;max-height:calc(var(--n,3) * 150px);display:flex;flex-direction:column;justify-content:space-around;margin:clamp(12px,3.4vh,20px) 0 0;padding:0;list-style:none}
+.rl{position:absolute;width:2px;margin-left:-1px;background:var(--rail);border-radius:1px;pointer-events:none}
+.rl i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--fill);border-radius:1px;transition:height .7s cubic-bezier(.16,1,.3,1),width .7s cubic-bezier(.16,1,.3,1)}
+.st li{position:relative;display:flex;align-items:center;gap:12px;padding:6px 8px;margin:0 -8px;border-radius:10px;cursor:pointer;outline:0;transition:background-color .2s ease}
+.st li:hover,.st li:focus-visible{background:var(--hv)}
+.st li:focus-visible,.g button:focus-visible{box-shadow:0 0 0 2px var(--fill)}
+.nd{flex:none;position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--rail);transition:background-color .4s ease,border-color .4s ease,box-shadow .4s ease}
+.nd svg{width:16px;height:16px;fill:none;stroke:var(--fg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s ease}
+.st li.dn .nd{border-color:var(--fill)}
+.st li.on .nd,.dh .nd{background:var(--on);border-color:var(--on);box-shadow:0 0 0 2px var(--ring)}
+.st li.on .nd svg,.dh .nd svg{stroke:var(--onfg)}
+.tx{min-width:0}
+.tx b{display:block;font-size:clamp(15px,min(4vw,2.6vh),18px);line-height:1.25;color:var(--hd)}
+.tx span{display:block;margin-top:2px;font-size:clamp(13px,3.4vw,14px);line-height:1.4;color:var(--sub)}
+.tx i{display:none;margin-top:6px;font-style:normal;font-size:13px;line-height:1.45;color:var(--sub);opacity:.85}
+.st li .tx{opacity:.8;transition:opacity .4s ease}.st li.on .tx,.st li:hover .tx,.st li:focus-visible .tx{opacity:1}
+.fc{flex:none;margin-top:auto;padding-top:12px;border-top:1px solid var(--rail);font-size:13px;color:var(--sub);display:flex;align-items:baseline;gap:6px}
+.fc strong{font-size:20px;line-height:1;color:var(--hd);font-variant-numeric:tabular-nums}
+.dp{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:clamp(10px,2.6vh,16px);margin-top:clamp(12px,3.4vh,20px);animation:dpin .32s cubic-bezier(.16,1,.3,1) both}
+.dp[hidden],.st[hidden],.fc[hidden]{display:none}
+@keyframes dpin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dh{display:flex;align-items:center;gap:12px}.dh b{font-size:18px;line-height:1.25;color:var(--hd)}.dh small{margin-left:auto;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.dr{margin:0}.dr dt{font-size:12px;font-weight:700;color:var(--sub);margin:0 0 2px}.dr dd{margin:0 0 clamp(10px,2.4vh,18px);font-size:clamp(14px,2.2vh,16px);line-height:1.45}.dr dd:last-child{margin-bottom:0}
+.df{display:flex;gap:8px}
+.g button{font:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:8px;cursor:pointer;border:1px solid var(--rail);background:transparent;color:var(--fg);outline:0;transition:background-color .2s ease}
+.g button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g button:hover{background:var(--hv)}
+.g button.pr{margin-left:auto;background:var(--btn);border-color:var(--btn);color:var(--btnfg)}.g button.pr:hover{opacity:.92}
+.g.op .st,.g.op .fc,.g.op .hd p{display:none}
+@media (min-aspect-ratio:5/2){
+.g{display:grid;grid-template-columns:minmax(170px,22%) 1fr;align-items:center;column-gap:clamp(16px,3vw,40px);padding:12px clamp(18px,2.6vw,32px)}
+.hd{grid-column:1}.st,.dp{grid-column:2;grid-row:1;margin:0;align-self:center}
+.st{max-height:none;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:clamp(8px,1.6vw,24px)}
+.st li{flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;gap:8px;margin:0;padding:8px}
+.tx span{text-wrap:balance}
+.rl{height:2px;width:auto;margin:-1px 0 0}.rl i{height:100%;width:0}
+.fc{display:none}
+.dp{flex-direction:row;align-items:center;gap:clamp(14px,2vw,28px)}.dh{flex:none}.dr{flex:1;min-width:0}.dr dd{font-size:13px;margin-bottom:4px}.df{flex:none;flex-direction:column;gap:6px}.g button.pr{margin-left:0}
+}
+@media (max-height:220px) and (max-aspect-ratio:5/2){
+.g{padding:12px 14px}.hd p,.tx span,.fc{display:none}.st{margin-top:6px}.nd{width:26px;height:26px}.nd svg{width:14px;height:14px}.tx b{font-size:14px}
+.dp{margin-top:6px;gap:6px}.dr dd{font-size:12.5px;margin-bottom:2px}.dr dt:nth-of-type(2),.dr dd:nth-of-type(2){display:none}.dh b{font-size:15px}.g button{height:28px;padding:0 10px;font-size:12px}
+}
+@media (max-aspect-ratio:5/2){.g.op .dp{margin-top:auto;margin-bottom:auto}}
+@media (min-height:560px) and (max-aspect-ratio:5/2){.st,.dp{margin-top:auto;margin-bottom:auto}.st li{align-items:flex-start}.tx i{display:block}.fc{margin-top:0}.dh b{font-size:20px}.dr dd{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.st li .tx{opacity:1}}
+</style>
+</head>
+<body>
+<main class="g" id="g">
+<div class="mk" id="mk" aria-hidden="true"></div>
+<div class="hd"><h1 id="h">Mỗi ngày 3 bước</h1><p>Bấm từng bước để xem cách làm</p></div>
+<ol class="st" id="st"></ol>
+<section class="dp" id="dp" hidden aria-live="polite"></section>
+<div class="fc" id="fc" hidden></div>
+</main>
+<script>
+(function () {
+var q = new URLSearchParams(location.search), g = document.getElementById('g');
+var IC = { send: 'M21 3L10 14M21 3l-7 18-4-7-7-4z', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z', ok: 'M4 12l5 5L20 6', play: 'M7 4l13 8-13 8z', clock: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2', bulb: 'M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z', tool: 'M3 17l6-6 4 4 8-8M15 7h6v6', news: 'M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5', ask: 'M4 5h16v11H10l-5 4v-4H4zM10 9a2 2 0 113 1.7c-.6.4-1 .8-1 1.3', sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5', list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', plan: 'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4M9 14h6', mail: 'M3 6h18v12H3zM3 7l9 6 9-6', gift: 'M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0', flag: 'M5 21V4M5 4h12l-2 4 2 4H5', heart: 'M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z', spark: 'M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3', back: 'M15 6l-6 6 6 6', next: 'M9 6l6 6-6 6' };
+var FB = 'Trang Guide: bấm Feedback / Bug Report.';
+var SC = {
+day: ['Mỗi ngày 3 bước', [['plan', 'Plan', 'Đầu ngày: chọn việc hôm nay', 'Trang Today, tab Plan My Day: chọn việc cho hôm nay.', 'Chọn ít mà chắc: việc quan trọng làm trước.'], ['play', 'Do', 'Trong ngày: làm và cập nhật', 'Tab Plan My Day: chọn việc hôm nay. Bắt đầu việc nào thì cập nhật việc đó.', 'Kẹt việc: kéo thẻ sang Need help trên Today’s Board, đừng chờ.'], ['clock', 'Log', 'Cuối ngày: ghi đủ giờ', 'Tab End of Day: bấm ⏱ trên dòng việc để ghi giờ.', 'Quên ghi ngày khác: trang Time, nút Log Time.']]],
+req: ['Đơn của mình đi đâu', [['send', 'Gửi', 'Điền đơn và bấm gửi', 'Bấm 📝 Leave ở đầu trang Requests, chọn cách nghỉ, điền ngày và lý do.', 'Gửi sớm để cả đội kịp sắp xếp công việc.'], ['eye', 'Duyệt', 'Quản lý xem và trả lời', 'Tab My Requests: trạng thái từng đơn của mình.', 'Việc gấp: nhắn thêm một câu cho quản lý.'], ['ok', 'Xong', 'Kết quả hiện ngay ở trang này', 'Thẻ Remaining (h): giờ phép còn lại sau các đơn đã duyệt.', 'Kế hoạch thay đổi: cập nhật lại đơn sớm.']]],
+kz: ['Cải tiến mỗi tháng', [['bulb', 'Ý tưởng', 'Thấy cách làm tốt hơn: ghi lại', 'Tab Kaizen: bấm Submit Kaizen Idea, viết ngắn gọn.', 'Ý nhỏ cũng đáng ghi: bớt 5 phút mỗi ngày là nhiều.'], ['eye', 'Duyệt', 'Quản lý xem và góp ý', 'Phản hồi hiện trong danh sách ý tưởng của mình.', 'Viết rõ: đang làm thế nào, muốn đổi ra sao.'], ['tool', 'Làm', 'Áp dụng rồi đo kết quả', 'Việc cải tiến được giao nằm trong danh sách bên cạnh.', 'Làm xong: ghi lại kết quả để cả đội học theo.']]],
+news: ['Tin của cả nhà', [['news', 'Đọc', 'Tin mới nhất nằm trên cùng', 'Tab Latest: tin ghim và tin mới ở đầu danh sách.', 'Mỗi sáng lướt một phút là đủ.'], ['ask', 'Hỏi', 'Chưa rõ: hỏi ngay người đăng', 'Tên người đăng có ngay trên từng tin.', 'Hỏi sớm, cả đội cùng rõ.'], ['ok', 'Làm', 'Có việc cần làm: thêm vào kế hoạch', 'Tin có việc cho mình: thêm vào kế hoạch ở My Work.', 'Sự kiện: xem tab Events để khỏi trùng lịch.']]],
+guide: ['Bắt đầu trong 5 bước', [['sun', 'Today', 'Xem việc và giờ hôm nay', 'Mỗi sáng ở trang Today, tab Plan My Day: chọn việc hôm nay.', 'Ô chọn người đầu trang mặc định là mình.'], ['list', 'My Work', 'Cập nhật việc đang làm', 'Tab Timeline: Overdue, Today, This Week.', 'Kẹt việc: chọn Need help và ghi chú ngắn.'], ['plan', 'Plan', 'Thêm việc, đặt ngày và giờ', 'Bấm Add Work Item, điền ngày và số giờ dự kiến.', 'Việc trễ: dời ngày hoặc đánh Done.'], ['clock', 'Log Time', 'Ghi giờ ngay trong ngày', 'Trang Today, tab End of Day: bấm ⏱ trên dòng việc.', 'Ngày khác: trang Time, nút Log Time.'], ['mail', 'Requests', 'Xem đơn và giờ phép', 'Trang Requests: đơn của mình và giờ phép còn lại.', 'Xem trước khi lên kế hoạch nghỉ.']]],
+pj: ['Dự án của mình', [['eye', 'Xem', 'Dự án mình đang tham gia', 'Trang Projects, tab Due Dates: hạn sắp tới của các dự án.', 'Đầu tuần xem lại các hạn trong tuần.'], ['tool', 'Cập nhật', 'Tiến độ và hạn mới nhất', 'Thẻ To Review: dự án cần mình xem và cập nhật.', 'Cập nhật ngắn, đúng lúc, cả đội cùng rõ.'], ['ask', 'Báo', 'Thấy rủi ro: báo sớm', 'Dự án có nguy cơ trễ: ghi chú và báo quản lý.', 'Báo sớm một ngày, đỡ gấp một tuần.']]],
+of: ['Đầu ngày 3 việc', [['ok', 'Duyệt', 'Đơn đang chờ mình', 'Thẻ To Approve: đơn đang chờ quyết định.', 'Duyệt trong ngày để không ai phải chờ.'], ['ask', 'Hỗ trợ', 'Ai đang cần giúp', 'Tab Needs Attention: người đang Need help.', 'Hỏi một câu sớm, gỡ được cả buổi.'], ['clock', 'Nhắc', 'Ai còn thiếu giờ', 'Thẻ Missing Hours và tab Timesheet Check: người chưa ghi đủ giờ.', 'Nhắc nhẹ ngay trong ngày, đừng để dồn.']]],
+tm: ['Cân tải cả đội', [['eye', 'Nhìn', 'Ai đang làm gì', 'Tab Working Now: việc đang chạy của cả đội.', 'Nhìn tải trước khi giao việc mới.'], ['ask', 'Hỏi', 'Ai đang kẹt', 'Tab Who Needs Help: xử lý trước mọi việc khác.', 'Quá một ngày chưa ai nhận là đáng lo.'], ['tool', 'San việc', 'Chia lại khi quá tải', 'Tab Workload: so tải từng người.', 'San việc sớm, tránh làm thêm giờ.']]],
+fb: ['Xử lý góp ý', [['mail', 'Nhận', 'Góp ý mới vào danh sách', 'Việc nặng xếp trước, rồi tới việc cũ.', 'Đọc kỹ một lần, hỏi lại nếu chưa rõ.'], ['send', 'Giao', 'Chọn người xử lý', 'Mở dòng: đổi trạng thái, chọn người xử lý.', 'Thẻ Unassigned về 0 là đã giao hết.'], ['ok', 'Trả lời', 'Phản hồi cho người gửi', 'Ghi phản hồi: người gửi nhận được tin.', 'Trả lời ngắn, rõ việc đã làm.']]]
+};
+var s = q.get('s') || 'day', sc = SC[s], sek = '', cd = null, D = function (a) { return new Date(a[0], a[1], a[2]).getTime(); };
+var now = new Date(), dm = /^(\d{4})-(\d\d)-(\d\d)$/.exec(q.get('d') || ''); if (dm) now = new Date(+dm[1], dm[2] - 1, +dm[3]); var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+if (s === 'season') {
+var hit = null, SE = [
+[[2026, 11, 14], [2026, 11, 20], 'pilot', ['Tuần chạy thử', [['play', 'Dùng', 'Làm việc thật trên App mỗi ngày', 'Dùng App cho việc hằng ngày: kế hoạch, giờ, đơn.', 'Cứ dùng tự nhiên, vướng đâu ghi lại đó.'], ['ask', 'Góp ý', 'Thấy vướng: gửi ngay', FB, 'Một câu ngắn kèm ảnh chụp là đủ.'], ['tool', 'Cùng sửa', 'Góp ý được xử lý trong tuần', 'Phản hồi đến qua tin nhắn của App.', 'Góp ý sớm, bản chính thức càng gọn.']]], [2026, 11, 20, 'cuối tuần chạy thử']],
+[[2026, 11, 21], [2026, 11, 22], 'trial', ['Cả công ty dùng thử', [['sun', 'Mở App', 'Bắt đầu ngày ở trang Today', 'Trang Today, tab Plan My Day: chọn việc hôm nay.', 'Ghim App vào thanh bên để mở cho nhanh.'], ['eye', 'Xem Guide', 'Vài bước ngắn để làm quen', 'Trang Guide, tab First Steps: làm theo từng bước.', 'Mỗi bước chỉ mất vài phút.'], ['ask', 'Góp ý', 'Thấy vướng: gửi ngay', FB, 'Một câu ngắn kèm ảnh chụp là đủ.']]], null],
+[[2026, 11, 23], [2026, 11, 25], 'noel', ['Giáng sinh', [['ok', 'Gọn việc', 'Chốt việc dang dở trước kỳ nghỉ', 'Trang My Work: đánh Done việc đã xong, dời việc chưa kịp.', 'Việc dưới 10 phút: làm luôn cho nhẹ đầu.'], ['send', 'Bàn giao', 'Ai nghỉ: dặn lại việc đang chạy', 'Ghi chú ngắn trong việc đang làm để người thay nắm được.', 'Gửi đơn nghỉ sớm để cả đội kịp sắp xếp.'], ['gift', 'An vui', 'Nghỉ trọn vẹn bên người thân', 'Ghi đủ giờ trước khi nghỉ, khỏi phải nhớ lại.', 'Chúc cả nhà Giáng sinh an lành, ấm áp.']]], [2026, 11, 25, 'Giáng sinh']],
+[[2026, 11, 28], [2026, 11, 29], 'par', ['Chính thức dùng App', [['sun', 'Mở App', 'Bắt đầu ngày ở trang Today', 'Trang Today, tab Plan My Day: chọn việc hôm nay.', 'Ghim App vào thanh bên để mở cho nhanh.'], ['play', 'Làm việc', 'Kế hoạch, giờ, đơn: đều ở đây', 'My Work để lên kế hoạch, Today để ghi giờ, Requests để gửi đơn.', 'Chưa quen: mở trang Guide, tab First Steps.'], ['ask', 'Báo ngay', 'Thấy lạ: báo liền', FB, 'Báo sớm, sửa nhanh, cả đội cùng lợi.']]], null],
+[[2026, 11, 26], [2026, 11, 31], 'ye', ['Khép lại một năm', [['eye', 'Nhìn lại', 'Một năm mình đã làm được gì', 'Xem lại các việc đã Done và dự án mình tham gia.', 'Ghi ra ba điều mình làm tốt nhất năm nay.'], ['heart', 'Cảm ơn', 'Một lời cho người đã giúp mình', 'Nhắn một câu cảm ơn đồng đội trước kỳ nghỉ.', 'Lời cảm ơn cụ thể luôn được nhớ lâu.'], ['ok', 'Gọn sổ', 'Ghi đủ giờ, khép việc cũ', 'Trang Time: kiểm lại giờ của kỳ. My Work: khép việc đã xong.', 'Sổ gọn cuối năm, đầu năm nhẹ nhàng.']]], [2027, 0, 1, 'năm mới']],
+[[2027, 0, 1], [2027, 0, 10], 'ny', ['Năm mới', [['flag', 'Mục tiêu', 'Chọn một điều muốn làm tốt hơn', 'Viết mục tiêu thành một câu ngắn, đo được.', 'Một mục tiêu rõ hơn mười mong muốn.'], ['plan', 'Kế hoạch', 'Chia thành việc của từng tuần', 'Trang My Work: thêm việc đầu tiên cho tuần này.', 'Việc đầu tiên nên nhỏ, làm xong trong một buổi.'], ['play', 'Bắt đầu', 'Làm việc đầu tiên ngay hôm nay', 'Trang Today, tab Plan My Day: chọn việc rồi bắt đầu.', 'Chúc cả nhà một năm mới vững bước.']]], null],
+[[2027, 0, 28], [2027, 1, 5], 'tet', ['Tết đến', [['ok', 'Chốt việc', 'Khép việc trước kỳ nghỉ dài', 'Trang My Work: đánh Done việc đã xong, dời việc sang sau Tết.', 'Báo sớm việc không kịp để cả đội cùng tính.'], ['send', 'Bàn giao', 'Dặn lại việc đang chạy', 'Ghi chú trong việc: đang ở đâu, bước kế là gì.', 'Gửi đơn nghỉ và ghi đủ giờ trước khi về.'], ['gift', 'Nghỉ Tết', 'Sum vầy trọn vẹn', 'Việc đã gọn, yên tâm nghỉ.', 'Chúc cả nhà một cái Tết an lành.']]], [2027, 1, 6, 'Tết']],
+[[2027, 1, 6], [2027, 1, 14], 'xuan', ['Khai xuân', [['heart', 'Chúc nhau', 'Một lời chúc đầu năm', 'Gặp nhau ngày đầu: chúc một câu cho cả năm vui.', 'Năm mới, bắt đầu bằng nụ cười.'], ['plan', 'Khởi động', 'Xem lại việc đang dở', 'Trang My Work: việc dời từ trước Tết nằm ở Overdue và This Week.', 'Chọn ba việc quan trọng nhất cho tuần đầu.'], ['spark', 'Tăng tốc', 'Vào guồng từ tuần đầu', 'Ghi giờ ngay từ ngày đầu cho quen tay.', 'Chúc cả nhà một năm mới nhiều bước tiến.']]], null]
+];
+var EV = [['Một tuần gọn việc', [['plan', 'Đầu tuần', 'Xếp việc cho cả tuần', 'Trang My Work: xem This Week, thêm việc còn thiếu.', 'Chọn ba việc quan trọng nhất của tuần.'], ['tool', 'Giữa tuần', 'Rà lại, gỡ chỗ kẹt', 'Việc đang kẹt: chọn Need help và ghi chú ngắn.', 'Thứ Tư là lúc tốt nhất để điều chỉnh.'], ['ok', 'Cuối tuần', 'Chốt giờ, khép việc', 'Trang Time, tab Check & Fix: kiểm lại giờ cả tuần. Đánh Done việc đã xong.', 'Khép tuần gọn, cuối tuần thảnh thơi.']]],
+['Mẹo tuần này: hỏi sớm', [['ask', 'Hỏi sớm', 'Kẹt quá 30 phút: hỏi', 'Chọn Need help ở việc đang kẹt, ghi rõ cần gì.', 'Hỏi sớm không phiền ai, chờ lâu mới phiền.'], ['tool', 'Gỡ nhanh', 'Người giúp nắm việc ngay', 'Ghi chú ngắn: đã thử gì, vướng ở đâu.', 'Câu hỏi rõ thì câu trả lời nhanh.'], ['bulb', 'Ghi lại', 'Cách gỡ thành kinh nghiệm chung', 'Thấy cách làm hay: gửi ý tưởng cải tiến.', 'Một lần ghi lại, cả đội khỏi vấp lại.']]],
+['Mẹo tuần này: làm sâu', [['list', 'Ít việc', 'Mỗi ngày chọn vài việc chính', 'Trang Today, tab Plan My Day: chọn việc cho hôm nay.', 'Ba việc xong tốt hơn mười việc dở.'], ['clock', 'Làm sâu', 'Dành một khoảng không bị ngắt', 'Kéo thẻ việc sang Working khi bắt đầu.', 'Tắt thông báo một giờ, việc trôi hẳn.'], ['ok', 'Xong hẳn', 'Khép việc trước khi mở việc mới', 'Đánh Done ngay khi xong.', 'Việc khép lại là đầu óc nhẹ đi.']]],
+['Mẹo tuần này: ghi giờ', [['play', 'Ghi giờ', 'Xong việc là ghi', 'Trang Today, tab End of Day: bấm ⏱ trên dòng việc.', 'Ghi ngay mất 30 giây, nhớ lại mất 10 phút.'], ['plan', 'Đúng ngày', 'Giờ của ngày nào ghi ngày đó', 'Ngày khác: trang Time, nút Log Time.', 'Cuối ngày lướt lại một lượt là chắc.'], ['clock', 'Đủ kỳ', 'Cuối kỳ không phải vội', 'Trang Time, tab Check & Fix: các dòng đã ghi trong kỳ.', 'Thẻ Lines to Fix về 0 là yên tâm.']]]];
+for (var i = 0; i < SE.length && !hit; i++) if (t0 >= D(SE[i][0]) && t0 <= D(SE[i][1])) hit = SE[i];
+if (!hit) hit = [0, 0, 'ev', EV[Math.floor((t0 / 864e5 + 3) / 7) % EV.length], null];
+sek = hit[2]; sc = hit[3]; cd = hit[4];
+}
+if (!sc) { sc = SC.day; s = 'day'; }
+var TONE = { pj: 'ivory', fb: 'ivory', req: 'cloud', tm: 'cloud', of: 'cloud', kz: 'navy', news: 'deep', guide: 'ink' }, tone = q.get('c') || TONE[s] || 'navy';
+if (!/^(navy|ink|deep|ivory|cloud)$/.test(tone)) tone = 'navy';
+g.className += ' t-' + tone;
+
+var NS = 'http://www.w3.org/2000/svg', mk = document.getElementById('mk');
+var STAR = '0,-100 29.4,-40.5 95.1,-30.9 47.6,15.5 58.8,80.9 0,50 -58.8,80.9 -47.6,15.5 -95.1,-30.9 -29.4,-40.5', TREE = '0,-100 34,-48 18,-48 52,4 26,4 66,62 12,62 12,96 -12,96 -12,62 -66,62 -26,4 -52,4 -18,-48 -34,-48';
+if (tone === 'cloud') { var gr = document.createElement('i'); gr.className = 'gr'; mk.appendChild(gr); }
+else {
+var sv = document.createElementNS(NS, 'svg'), html = '';
+if (tone === 'ivory') { sv.setAttribute('viewBox', '0 0 240 190'); sv.setAttribute('preserveAspectRatio', 'none'); html = '<path d="M20 190C60 150 120 160 150 120S200 60 250 50"/><path d="M50 190C85 158 135 166 165 130S210 78 250 72"/><path d="M80 190C110 166 148 172 178 140S220 96 250 94"/><path d="M110 190C136 172 162 178 190 152S228 118 250 116"/><path d="M150 -5C170 30 210 30 250 10"/><path d="M120 -5C150 50 210 52 250 34"/>'; }
+else if (tone === 'deep') { sv.setAttribute('viewBox', '0 0 240 190'); html = '<circle cx="200" cy="30" r="2.2"/><circle cx="150" cy="58" r="1.6"/><circle cx="222" cy="86" r="1.8"/><circle cx="176" cy="18" r="1.4"/><circle cx="118" cy="26" r="1.5"/><circle cx="208" cy="132" r="1.6"/>'; }
+else { sv.setAttribute('viewBox', '-210 -210 420 420'); var pts = sek === 'noel' ? TREE : STAR; [.32, .6, .88, 1.16, 1.44, 1.72, 2].forEach(function (k) { html += '<polygon points="' + pts + '" transform="translate(150 -60) scale(' + k + ')" vector-effect="non-scaling-stroke"/>'; }); }
+sv.innerHTML = html; mk.appendChild(sv);
+}
+
+var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+var icon = function (k) { var v = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); v.setAttribute('viewBox', '0 0 24 24'); v.setAttribute('aria-hidden', 'true'); p.setAttribute('d', IC[k] || IC.ok); v.appendChild(p); return v; };
+var node = function (k) { var n = el('span', 'nd'); n.appendChild(icon(k)); return n; };
+document.getElementById('h').textContent = sc[0];
+var st = document.getElementById('st'), dp = document.getElementById('dp'), steps = sc[1], lis = []; st.style.setProperty('--n', steps.length);
+var rl = el('div', 'rl'), rf = el('i'); rl.appendChild(rf); rl.setAttribute('aria-hidden', 'true'); st.appendChild(rl);
+steps.forEach(function (x, i) { var li = el('li'), tx = el('span', 'tx'); li.appendChild(node(x[0])); tx.appendChild(el('b', '', x[1])); tx.appendChild(el('span', '', x[2])); tx.appendChild(el('i', '', x[3])); li.appendChild(tx);
+li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', 'Bước ' + (i + 1) + ', ' + x[1] + ': xem cách làm');
+li.addEventListener('click', function () { open(i); }); li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+st.appendChild(li); lis.push(li); });
+
+var cur = 0, horiz = function () { return innerWidth >= innerHeight * 2.5; };
+var lay = function () { if (st.hidden) return; var b = st.getBoundingClientRect(), c = lis.map(function (li) { var r = li.querySelector('.nd').getBoundingClientRect(); return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top]; }), a = c[0], z = c[c.length - 1];
+if (horiz()) { rl.style.cssText = 'left:' + a[0] + 'px;top:' + a[1] + 'px;width:' + (z[0] - a[0]) + 'px'; rf.style.width = (c[cur][0] - a[0]) + 'px'; rf.style.height = '100%'; }
+else { rl.style.cssText = 'left:' + a[0] + 'px;top:' + a[1] + 'px;height:' + (z[1] - a[1]) + 'px'; rf.style.height = (c[cur][1] - a[1]) + 'px'; rf.style.width = '100%'; } };
+var mark = function (i) { cur = i; lis.forEach(function (li, k) { li.classList.toggle('on', k === i); li.classList.toggle('dn', k < i); }); lay(); };
+
+var hold = false; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!hold && !document.hidden && dp.hidden) mark((cur + 1) % lis.length); }, 5000);
+st.addEventListener('mouseenter', function () { hold = true; }); st.addEventListener('mouseleave', function () { hold = false; });
+st.addEventListener('focusin', function () { hold = true; }); st.addEventListener('focusout', function () { hold = false; });
+
+var open = function (i) { var x = steps[i]; dp.textContent = '';
+var dh = el('div', 'dh'); dh.appendChild(node(x[0])); dh.appendChild(el('b', '', x[1])); dh.appendChild(el('small', '', (i + 1) + ' / ' + steps.length));
+var dl = el('dl', 'dr'); dl.appendChild(el('dt', '', 'Làm ở đâu')); dl.appendChild(el('dd', '', x[3])); dl.appendChild(el('dt', '', 'Mẹo')); dl.appendChild(el('dd', '', x[4]));
+var df = el('div', 'df'), bk = el('button'), nx = el('button', 'pr'); bk.type = nx.type = 'button';
+bk.appendChild(icon('back')); bk.appendChild(document.createTextNode('Các bước'));
+nx.appendChild(document.createTextNode(i === steps.length - 1 ? 'Xong' : 'Bước sau')); if (i < steps.length - 1) nx.appendChild(icon('next'));
+bk.addEventListener('click', close); nx.addEventListener('click', function () { if (i < steps.length - 1) open(i + 1); else close(); });
+df.appendChild(bk); df.appendChild(nx); dp.appendChild(dh); dp.appendChild(dl); dp.appendChild(df);
+st.hidden = true; dp.hidden = false; g.classList.add('op'); mark(i); nx.focus({ preventScroll: true }); };
+var close = function () { dp.hidden = true; st.hidden = false; g.classList.remove('op'); lay(); if (lis[cur]) lis[cur].focus({ preventScroll: true }); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dp.hidden) close(); });
+
+var fc = document.getElementById('fc'), put = function (n, tail) { fc.textContent = ''; if (n === 0) fc.textContent = 'Hôm nay là ' + tail; else { fc.appendChild(document.createTextNode('Còn')); fc.appendChild(el('strong', '', n)); fc.appendChild(document.createTextNode('ngày tới ' + tail)); } fc.hidden = false; };
+if (cd) { var dd = Math.round((D(cd) - t0) / 864e5); if (dd > 0) put(dd, cd[3]); }
+if (s === 'day') { var M = [[2026, 11, 21], [2026, 11, 28]]; for (var m = 0; m < M.length; m++) { var md = Math.round((D(M[m]) - t0) / 864e5); if (md < 0) continue; put(md, 'mốc ' + ('0' + M[m][2]).slice(-2) + '/' + ('0' + (M[m][1] + 1)).slice(-2)); break; } }
+
+mark(0); addEventListener('resize', lay); if (document.fonts) document.fonts.ready.then(lay);
+})();
+</script>
+</body>
+</html>
